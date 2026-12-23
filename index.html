@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>وَصّلها - مأرب في خدمتكم</title>
+    <!-- استدعاء خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#FAF4E8',
+                        sandDark: '#F0E5D1',
+                        maroon: '#7A2E1D',
+                        maroonLight: '#9A3F2B',
+                        gold: '#C98A3A',
+                        goldLight: '#E3B06B',
+                        damBlue: '#3B6E8C',
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #261B17; /* خلفية داكنة أنيقة لإبراز إطار الجوال على الكمبيوتر */
+            color: #2C1E1A;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* زخرفة هندسية مستوحاة من النقوش السبئية والتراث اليمني */
+        .sabaean-pattern {
+            background-color: #7A2E1D;
+            background-image: 
+                linear-gradient(135deg, #9A3F2B 25%, transparent 25%), 
+                linear-gradient(225deg, #9A3F2B 25%, transparent 25%), 
+                linear-gradient(45deg, #C98A3A 15%, transparent 15%), 
+                linear-gradient(315deg, #C98A3A 15%, transparent 15%);
+            background-position: 10px 0, 10px 0, 0 0, 0 0;
+            background-size: 20px 20px;
+            background-repeat: repeat;
+        }
+
+        .sabaean-border {
+            height: 8px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #C98A3A 0px,
+                #C98A3A 12px,
+                #FAF4E8 12px,
+                #FAF4E8 16px,
+                #3B6E8C 16px,
+                #3B6E8C 28px,
+                #7A2E1D 28px,
+                #7A2E1D 40px
+            );
+        }
+
+        /* إخفاء شريط التمرير مع بقاء خاصية التمرير */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* حركات ناعمة */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulse-bike {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-6px); }
+        }
+        .bike-move {
+            animation: pulse-bike 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4">
+
+    <!-- إطار التطبيق (يملأ الشاشة على الجوال، ويكون داخل إطار جوال أنيق على الكمبيوتر) -->
+    <div id="app-shell" class="w-full max-w-[430px] h-[100dvh] sm:h-[850px] bg-sand sm:rounded-[38px] sm:shadow-2xl sm:border-[8px] sm:border-[#3D2B24] relative flex flex-col overflow-hidden">
+
+        <!-- الشريط العلوي (Header) -->
+        <header class="sabaean-pattern text-white pt-4 pb-3 px-4 shrink-0 relative z-20 shadow-md">
+            <div class="flex items-center justify-between gap-2">
+                <!-- الشعار والاسم والموقع -->
+                <div class="flex items-center gap-3">
+                    <!-- شعار مصغر مستوحى من أعمدة عرش بلقيس والنخل -->
+                    <div class="w-11 h-11 rounded-2xl bg-sand border-2 border-gold flex items-center justify-center shadow-inner shrink-0">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- أعمدة معبد برآن -->
+                            <rect x="16" y="18" width="6" height="32" rx="1" fill="#7A2E1D"/>
+                            <rect x="25" y="14" width="6" height="36" rx="1" fill="#C98A3A"/>
+                            <rect x="34" y="18" width="6" height="32" rx="1" fill="#7A2E1D"/>
+                            <rect x="43" y="22" width="5" height="28" rx="1" fill="#C98A3A"/>
+                            <!-- قاعدة وموجة ماء السد -->
+                            <path d="M10 50C18 46 26 54 34 50C42 46 48 52 54 49" stroke="#3B6E8C" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-2xl font-black tracking-tight leading-none text-sand">وَصّلها</h1>
+                            <span class="text-[10px] bg-gold text-white px-1.5 py-0.5 rounded-full font-bold">مأرب</span>
+                        </div>
+                        <!-- اختيار الموقع -->
+                        <button onclick="openLocationModal()" class="flex items-center gap-1 text-xs text-sand/90 mt-1 hover:text-goldLight transition">
+                            <svg class="w-3.5 h-3.5 text-goldLight" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span id="current-location" class="font-medium underline decoration-dotted underline-offset-4">مأرب - المدينة</span>
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- زر السلة -->
+                <button onclick="openCartModal()" class="relative bg-sand/15 hover:bg-sand/25 border border-gold/50 p-2.5 rounded-2xl transition active:scale-95">
+                    <svg class="w-6 h-6 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="header-cart-badge" class="hidden absolute -top-1.5 -left-1.5 bg-gold text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-maroon shadow">0</span>
+                </button>
+            </div>
+        </header>
+        <!-- الشريط الزخرفي السبئي -->
+        <div class="sabaean-border shrink-0"></div>
+
+        <!-- المحتوى الرئيسي القابل للتمرير -->
+        <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+            <!-- صفحة: الرئيسية (Home View) -->
+            <div id="view-home" class="p-4 space-y-5">
+                
+                <!-- شريط البحث -->
+                <div class="relative">
+                    <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="ابحث عن مطعم، بقالة، أو دواء..." 
+                        class="w-full bg-white border-2 border-sandDark focus:border-gold rounded-2xl py-3 pr-11 pl-4 text-sm text-maroon placeholder:text-maroon/40 outline-none shadow-sm transition">
+                    <svg class="w-5 h-5 text-gold absolute right-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+
+                <!-- بانر ترحيبي تراثي -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-maroon to-maroonLight text-sand p-4 shadow-md border border-gold/30">
+                    <!-- نقوش خفيفة بالخلفية -->
+                    <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full border-[12px] border-gold/20"></div>
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                        <div class="space-y-1.5 flex-1">
+                            <span class="inline-block text-[10px] font-bold bg-gold/90 text-white px-2.5 py-0.5 rounded-full">مأرب في خدمتكم 🇾🇪</span>
+                            <h2 class="text-lg font-extrabold leading-snug">أهلاً بك في مأرب..<br>طلبك يوصلك لباب بيتك!</h2>
+                            <p class="text-xs text-sand/85">توصيل سريع داخل المدينة، الوادي، الروضة وصرواح.</p>
+                        </div>
+                        <!-- أيقونة دراجة توصيل سريعة -->
+                        <div class="w-20 h-20 bg-sand/15 rounded-2xl flex items-center justify-center shrink-0 border border-gold/30">
+                            <div class="bike-move text-4xl">🛵</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أقسام التوصيل (Categories) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-extrabold text-maroon flex items-center gap-1.5">
+                            <span class="w-1.5 h-5 bg-gold rounded-full inline-block"></span>
+                            أقسام التوصيل
+                        </h3>
+                        <button onclick="switchTab('categories')" class="text-xs font-bold text-damBlue hover:underline">عرض الكل</button>
+                    </div>
+                    <div id="home-categories" class="grid grid-cols-3 gap-2.5">
+                        <!-- يتم توليد الأقسام عبر JavaScript -->
+                    </div>
+                </div>
+
+                <!-- قائمة المحلات والمطاعم الشهيرة -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-extrabold text-maroon flex items-center gap-1.5">
+                            <span class="w-1.5 h-5 bg-maroon rounded-full inline-block"></span>
+                            أشهر محلات ومطاعم مأرب
+                        </h3>
+                        <span id="filter-badge" class="hidden text-[11px] bg-gold/20 text-maroon font-bold px-2.5 py-1 rounded-full cursor-pointer" onclick="clearCategoryFilter()">إلغاء الفلتر ✕</span>
+                    </div>
+                    <div id="stores-list" class="space-y-3">
+                        <!-- يتم توليد المتاجر عبر JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- صفحة: الأقسام (Categories View) -->
+            <div id="view-categories" class="hidden p-4 space-y-4">
+                <h2 class="text-xl font-extrabold text-maroon">جميع أقسام وَصّلها</h2>
+                <p class="text-xs text-maroon/70">اختر القسم لتصفح المتاجر والمطاعم المتوفرة في منطقتك</p>
+                <div id="all-categories-grid" class="grid grid-cols-2 gap-3">
+                    <!-- يتم توليدها عبر JS -->
+                </div>
+            </div>
+
+            <!-- صفحة: طلباتي (Orders / Live Tracking View) -->
+            <div id="view-orders" class="hidden p-4 space-y-4">
+                <h2 class="text-xl font-extrabold text-maroon">طلباتي</h2>
+                <div id="orders-container">
+                    <!-- حالة عدم وجود طلبات أو عرض شاشة تتبع الطلب النشط -->
+                </div>
+            </div>
+
+            <!-- صفحة: حسابي (Profile View) -->
+            <div id="view-profile" class="hidden p-4 space-y-4">
+                <div class="bg-white rounded-3xl p-5 border border-sandDark shadow-sm flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-maroon text-sand flex items-center justify-center text-3xl shadow-inner">
+                        👳🏽‍♂️
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-maroon">ضيف مأرب الكريم</h3>
+                        <p class="text-xs text-maroon/70 mt-0.5" id="profile-location-text">مأرب - المدينة</p>
+                        <span class="inline-block mt-1.5 text-[10px] bg-damBlue/15 text-damBlue font-bold px-2 py-0.5 rounded-full">عضو وَصّلها</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-sandDark shadow-sm divide-y divide-sandDark overflow-hidden">
+                    <button onclick="openLocationModal()" class="w-full p-4 flex items-center justify-between hover:bg-sand/50 transition text-right">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">📍</span>
+                            <span class="text-sm font-bold text-maroon">تغيير المنطقة / العنوان</span>
+                        </div>
+                        <span class="text-maroon/40">‹</span>
+                    </button>
+                    <button onclick="showToast('خدمة عملاء وَصّلها جاهزة لمساعدتك على الرقم: 777000111')" class="w-full p-4 flex items-center justify-between hover:bg-sand/50 transition text-right">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">📞</span>
+                            <span class="text-sm font-bold text-maroon">الدعم الفني وخدمة العملاء</span>
+                        </div>
+                        <span class="text-maroon/40">‹</span>
+                    </button>
+                    <button onclick="showToast('وَصّلها - تطبيق توصيل شعبي مخصص لمحافظة مأرب اليمنية')" class="w-full p-4 flex items-center justify-between hover:bg-sand/50 transition text-right">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">ℹ️</span>
+                            <span class="text-sm font-bold text-maroon">عن تطبيق وَصّلها</span>
+                        </div>
+                        <span class="text-maroon/40">‹</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- شريط التنقل السفلي (Bottom Navigation Bar) -->
+        <nav class="absolute bottom-0 left-0 right-0 bg-white border-t-2 border-sandDark px-3 py-2 flex items-center justify-around z-30 shadow-[0_-4px_20px_rgba(122,46,29,0.08)]">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-maroon bg-sand transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                <span class="text-[11px] font-bold">الرئيسية</span>
+            </button>
+            <button onclick="switchTab('categories')" id="nav-categories" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-maroon/50 hover:text-maroon transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span class="text-[11px] font-bold">الأقسام</span>
+            </button>
+            <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn relative flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-maroon/50 hover:text-maroon transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd"/></svg>
+                <span class="text-[11px] font-bold">طلباتي</span>
+                <span id="nav-orders-dot" class="hidden absolute top-1 left-3 w-2.5 h-2.5 bg-gold rounded-full animate-ping"></span>
+            </button>
+            <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-maroon/50 hover:text-maroon transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                <span class="text-[11px] font-bold">حسابي</span>
+            </button>
+        </nav>
+
+        <!-- نافذة قائمة المتجر / المطعم (Store Menu Modal) -->
+        <div id="store-modal" class="hidden absolute inset-0 bg-black/50 z-40 flex flex-col justify-end">
+            <div class="bg-sand w-full max-h-[88%] rounded-t-[32px] overflow-hidden flex flex-col animate-slide-up shadow-2xl">
+                <div id="store-modal-header" class="bg-maroon text-sand p-4 flex items-center justify-between">
+                    <!-- يمتلئ ديناميكياً -->
+                </div>
+                <div id="store-modal-items" class="p-4 overflow-y-auto no-scrollbar space-y-3 flex-1">
+                    <!-- أصناف المتجر -->
+                </div>
+                <div class="p-3 bg-white border-t border-sandDark">
+                    <button onclick="closeStoreModal(); openCartModal();" class="w-full bg-maroon hover:bg-maroonLight text-white font-bold py-3.5 rounded-2xl flex items-center justify-between px-5 shadow-md transition active:scale-[0.98]">
+                        <span>مراجعة السلة وإتمام الطلب</span>
+                        <span id="store-modal-cart-total" class="bg-gold text-white text-xs px-2.5 py-1 rounded-full">0 ر.ي</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة السلة (Cart Drawer / Modal) -->
+        <div id="cart-modal" class="hidden absolute inset-0 bg-black/50 z-50 flex flex-col justify-end">
+            <div class="bg-sand w-full max-h-[90%] rounded-t-[32px] overflow-hidden flex flex-col animate-slide-up shadow-2xl">
+                <div class="bg-maroon text-sand px-5 py-4 flex items-center justify-between">
+                    <h3 class="text-lg font-extrabold flex items-center gap-2">
+                        <span>🛒</span> سلة طلباتك
+                    </h3>
+                    <button onclick="closeCartModal()" class="bg-sand/20 w-8 h-8 rounded-full flex items-center justify-center font-bold hover:bg-sand/30">✕</button>
+                </div>
+
+                <div id="cart-content" class="p-4 overflow-y-auto no-scrollbar space-y-4 flex-1">
+                    <!-- محتوى السلة ديناميكي -->
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة اختيار الموقع في مأرب -->
+        <div id="location-modal" class="hidden absolute inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-sand w-full max-w-sm rounded-3xl p-5 shadow-2xl border-2 border-gold/40">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-maroon">اختر منطقتك في مأرب</h3>
+                    <button onclick="closeLocationModal()" class="text-maroon/60 font-bold text-lg">✕</button>
+                </div>
+                <div class="space-y-2.5">
+                    <button onclick="selectLocation('مأرب - المدينة')" class="w-full p-3.5 rounded-2xl bg-white border border-sandDark hover:border-gold font-bold text-maroon text-right flex justify-between items-center transition">
+                        <span>مأرب - المدينة</span><span class="text-gold">←</span>
+                    </button>
+                    <button onclick="selectLocation('مأرب - الوادي')" class="w-full p-3.5 rounded-2xl bg-white border border-sandDark hover:border-gold font-bold text-maroon text-right flex justify-between items-center transition">
+                        <span>مأرب - الوادي</span><span class="text-gold">←</span>
+                    </button>
+                    <button onclick="selectLocation('مأرب - الروضة')" class="w-full p-3.5 rounded-2xl bg-white border border-sandDark hover:border-gold font-bold text-maroon text-right flex justify-between items-center transition">
+                        <span>مأرب - الروضة</span><span class="text-gold">←</span>
+                    </button>
+                    <button onclick="selectLocation('مأرب - صرواح')" class="w-full p-3.5 rounded-2xl bg-white border border-sandDark hover:border-gold font-bold text-maroon text-right flex justify-between items-center transition">
+                        <span>مأرب - صرواح</span><span class="text-gold">←</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- إشعار منبثق لطيف (Toast) بدل alert -->
+        <div id="toast" class="hidden absolute top-24 left-1/2 -translate-x-1/2 z-[60] bg-maroon text-sand text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-gold whitespace-nowrap">
+        </div>
+
+    </div>
+
+    <script>
+        // --- بيانات التطبيق الافتراضية بطابع مأربي أصيل ---
+        const DELIVERY_FEE = 1000; // رسوم التوصيل الثابتة بالريال اليمني
+
+        const categories = [
+            { id: 'food', name: 'مطاعم شعبية', desc: 'مندي، زربيان، عصيد، سلتة', icon: '🍲', bg: 'bg-orange-50' },
+            { id: 'grocery', name: 'مقاضي وبقالة', desc: 'كل احتياجات البيت اليومية', icon: '🛒', bg: 'bg-amber-50' },
+            { id: 'produce', name: 'خضار وفواكه', desc: 'تمور مأرب، رمان، برتقال', icon: '🌴', bg: 'bg-emerald-50' },
+            { id: 'pharmacy', name: 'صيدلية وعناية', desc: 'أدوية ومستلزمات صحية', icon: '💊', bg: 'bg-sky-50' },
+            { id: 'courier', name: 'مرسول / طرد', desc: 'توصيل أغراض بين الأحياء', icon: '🛵', bg: 'bg-rose-50' },
+        ];
+
+        const stores = [
+            {
+                id: 'bilqis',
+                name: 'مطعم عرش بلقيس الشعبي',
+                category: 'food',
+                rating: 4.8,
+                time: '25 دقيقة',
+                icon: '🍖',
+                desc: 'مندي، زربيان مأربي، عصيد، سلتة وفحسة',
+                items: [
+                    { id: 'b1', name: 'نفر مندي لحم بلدي', price: 6500, desc: 'لحم طازج مع أرز بسمتي مبهر' },
+                    { id: 'b2', name: 'نفر زربيان دجاج', price: 3500, desc: 'زربيان عدني/مأربي مع البطاطس' },
+                    { id: 'b3', name: 'صحن عصيد مع مرق وسمن', price: 2500, desc: 'عصيد بر بلدي مع حلبة ومرق حار' },
+                    { id: 'b4', name: 'سلتة صنعانية مأربية', price: 2000, desc: 'في حرضة حارة مع ملوج' },
+                ]
+            },
+            {
+                id: 'dam-dates',
+                name: 'خيرات سد مأرب للتمور والعسل',
+                category: 'produce',
+                rating: 4.9,
+                time: '20 دقيقة',
+                icon: '🍯',
+                desc: 'تمور مأرب الفاخرة، عسل سدر، رمان وبرتقال',
+                items: [
+                    { id: 'd1', name: 'كيلو تمر خلاص مأرب فاخر', price: 4500, desc: 'محصول الموسم الجديد من الوادي' },
+                    { id: 'd2', name: 'عسل سدر مأربي أصلي (نصف كيلو)', price: 18000, desc: 'مضمون ومفحوص 100%' },
+                    { id: 'd3', name: 'سلة رمان مأربي حلو', price: 3500, desc: 'طازج يومياً من المزارع' },
+                    { id: 'd4', name: 'كيس برتقال بلدي (3 كيلو)', price: 3000, desc: 'حلو ومليء بالعصير' },
+                ]
+            },
+            {
+                id: 'alkhair',
+                name: 'بقالة ومقاضي الخير - شارع الأربعين',
+                category: 'grocery',
+                rating: 4.6,
+                time: '15 دقيقة',
+                icon: '🥫',
+                desc: 'مواد غذائية، ألبان، مياه، ومقاضي سريعة',
+                items: [
+                    { id: 'g1', name: 'كرتون مياه شملان صغير', price: 2500, desc: '24 عبوة باردة' },
+                    { id: 'g2', name: 'دبة زيت طبخ 4 لتر', price: 8500, desc: 'زيت نباتي صافي' },
+                    { id: 'g3', name: 'كيس أرز بسمتي 5 كيلو', price: 9000, desc: 'حبة طويلة فاخرة' },
+                    { id: 'g4', name: 'حليب وادي فاطمة (شدة 6 علب)', price: 3200, desc: 'للفطور والشاي' },
+                ]
+            },
+            {
+                id: 'saba-bakery',
+                name: 'مخبز ومعجنات سبأ',
+                category: 'food',
+                rating: 4.7,
+                time: '20 دقيقة',
+                icon: '🫓',
+                desc: 'ملوج، تميس، رطب، فطائر طازجة من التنور',
+                items: [
+                    { id: 's1', name: 'ملوج مأربي دبل بالسمن', price: 800, desc: 'ساخن مباشرة من التنور' },
+                    { id: 's2', name: 'فطيرة جبن سائل بالعسل', price: 1200, desc: 'مع عسل طبيعي خفيف' },
+                    { id: 's3', name: 'صحن معصوب ملكي', price: 2500, desc: 'بالقشطة والعسل والمكسرات' },
+                ]
+            },
+            {
+                id: 'marib-pharma',
+                name: 'صيدلية السلامة - مأرب',
+                category: 'pharmacy',
+                rating: 4.8,
+                time: '20 دقيقة',
+                icon: '🏥',
+                desc: 'أدوية، فيتامينات، ومستلزمات أطفال',
+                items: [
+                    { id: 'p1', name: 'بندول إكسترا', price: 1000, desc: 'مسكن وخافض حرارة' },
+                    { id: 'p2', name: 'فيتامين سي فوار', price: 2200, desc: 'مقوي للمناعة' },
+                    { id: 'p3', name: 'معقم يدين طبي', price: 1500, desc: 'حجم 250 مل' },
+                ]
+            },
+            {
+                id: 'marsool',
+                name: 'مرسول وَصّلها السريع',
+                category: 'courier',
+                rating: 4.9,
+                time: 'فوري',
+                icon: '📦',
+                desc: 'توصيل أوراق، مفاتيح، أو أغراض بين الأحياء',
+                items: [
+                    { id: 'c1', name: 'توصيل طرد صغير داخل المدينة', price: 1500, desc: 'مفاتيح، أوراق، أو حقيبة صغيرة' },
+                    { id: 'c2', name: 'توصيل طلب إلى الوادي / الروضة', price: 2500, desc: 'توصيل آمن وسريع عبر دراجة نارية' },
+                ]
+            }
+        ];
+
+        // حالة التطبيق (State)
+        let currentLocation = 'مأرب - المدينة';
+        let selectedCategory = null;
+        let searchQuery = '';
+        let cart = {}; // { itemId: { item, storeName, qty } }
+        let activeOrder = null;
+        let orderStepInterval = null;
+
+        // --- التهيئة الأولية ---
+        function init() {
+            renderHomeCategories();
+            renderAllCategories();
+            renderStores();
+            renderOrdersView();
+        }
+
+        // --- رسم الأقسام في الرئيسية ---
+        function renderHomeCategories() {
+            const container = document.getElementById('home-categories');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="filterByCategory('${cat.id}')" class="bg-white rounded-2xl p-2.5 border ${selectedCategory === cat.id ? 'border-maroon ring-2 ring-gold/40' : 'border-sandDark'} shadow-sm hover:border-gold transition flex flex-col items-center text-center active:scale-95">
+                    <div class="w-11 h-11 rounded-xl ${cat.bg} flex items-center justify-center text-2xl mb-1.5 shadow-inner">${cat.icon}</div>
+                    <span class="text-xs font-extrabold text-maroon leading-tight">${cat.name}</span>
+                </button>
+            `).join('');
+        }
+
+        // --- رسم جميع الأقسام في تبويب الأقسام ---
+        function renderAllCategories() {
+            const container = document.getElementById('all-categories-grid');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="filterByCategory('${cat.id}'); switchTab('home');" class="bg-white rounded-3xl p-4 border border-sandDark shadow-sm hover:border-gold transition text-right flex flex-col gap-2 active:scale-95">
+                    <div class="w-12 h-12 rounded-2xl ${cat.bg} flex items-center justify-center text-3xl">${cat.icon}</div>
+                    <div>
+                        <h4 class="text-sm font-extrabold text-maroon">${cat.name}</h4>
+                        <p class="text-[11px] text-maroon/65 mt-0.5 leading-snug">${cat.desc}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // --- رسم قائمة المتاجر والمطاعم ---
+        function renderStores() {
+            const container = document.getElementById('stores-list');
+            let filtered = stores;
+
+            if (selectedCategory) {
+                filtered = filtered.filter(s => s.category === selectedCategory);
+                document.getElementById('filter-badge').classList.remove('hidden');
+            } else {
+                document.getElementById('filter-badge').classList.add('hidden');
+            }
+
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(q) || 
+                    s.desc.toLowerCase().includes(q) ||
+                    s.items.some(i => i.name.toLowerCase().includes(q))
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-white rounded-3xl border border-sandDark">
+                        <div class="text-4xl mb-2">🔍</div>
+                        <p class="text-sm font-bold text-maroon">لم نجد نتائج مطابقة لبحثك</p>
+                        <button onclick="clearCategoryFilter(); document.getElementById('search-input').value=''; handleSearch('');" class="mt-2 text-xs text-damBlue font-bold underline">عرض جميع المتاجر</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(store => `
+                <div onclick="openStoreModal('${store.id}')" class="bg-white rounded-3xl p-3.5 border border-sandDark shadow-sm hover:border-gold cursor-pointer transition flex items-center gap-3.5 active:scale-[0.98]">
+                    <div class="w-16 h-16 rounded-2xl bg-sand flex items-center justify-center text-3xl shrink-0 border border-sandDark">
+                        ${store.icon}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-sm font-extrabold text-maroon truncate">${store.name}</h4>
+                            <span class="flex items-center gap-0.5 text-[11px] font-bold bg-gold/15 text-maroon px-1.5 py-0.5 rounded-lg shrink-0">
+                                ⭐ ${store.rating}
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-maroon/65 mt-0.5 truncate">${store.desc}</p>
+                        <div class="flex items-center gap-3 mt-2 text-[11px] font-bold text-damBlue">
+                            <span>⏱ توصيل ${store.time}</span>
+                            <span class="text-gold">•</span>
+                            <span class="text-maroon/70">رسوم ${DELIVERY_FEE.toLocaleString()} ر.ي</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterByCategory(catId) {
+            selectedCategory = (selectedCategory === catId) ? null : catId;
+            renderHomeCategories();
+            renderStores();
+        }
+
+        function clearCategoryFilter() {
+            selectedCategory = null;
+            renderHomeCategories();
+            renderStores();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            renderStores();
+        }
+
+        // --- نافذة المتجر وأصنافه ---
+        function openStoreModal(storeId) {
+            const store = stores.find(s => s.id === storeId);
+            if (!store) return;
+
+            document.getElementById('store-modal-header').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-sand flex items-center justify-center text-2xl">${store.icon}</div>
+                    <div>
+                        <h3 class="text-base font-extrabold leading-tight">${store.name}</h3>
+                        <p class="text-[11px] text-sand/80 mt-0.5">⭐ ${store.rating} • توصيل خلال ${store.time}</p>
+                    </div>
+                </div>
+                <button onclick="closeStoreModal()" class="bg-sand/20 w-8 h-8 rounded-full flex items-center justify-center font-bold hover:bg-sand/30">✕</button>
+            `;
+
+            renderStoreItems(store);
+            document.getElementById('store-modal').classList.remove('hidden');
+            updateCartUI();
+        }
+
+        function renderStoreItems(store) {
+            const container = document.getElementById('store-modal-items');
+            container.innerHTML = store.items.map(item => {
+                const qty = cart[item.id]?.qty || 0;
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 border border-sandDark flex items-center justify-between gap-3">
+                        <div class="flex-1">
+                            <h4 class="text-sm font-extrabold text-maroon">${item.name}</h4>
+                            <p class="text-[11px] text-maroon/60 mt-0.5">${item.desc}</p>
+                            <p class="text-sm font-black text-damBlue mt-1.5">${item.price.toLocaleString()} ر.ي</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${qty > 0 ? `
+                                <button onclick="changeQty('${store.id}', '${item.id}', -1)" class="w-8 h-8 rounded-xl bg-sand border border-sandDark text-maroon font-black text-lg flex items-center justify-center hover:bg-sandDark">-</button>
+                                <span class="w-5 text-center font-extrabold text-maroon text-sm">${qty}</span>
+                            ` : ''}
+                            <button onclick="changeQty('${store.id}', '${item.id}', 1)" class="w-8 h-8 rounded-xl bg-maroon text-white font-black text-lg flex items-center justify-center hover:bg-maroonLight shadow">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function closeStoreModal() {
+            document.getElementById('store-modal').classList.add('hidden');
+        }
+
+        function changeQty(storeId, itemId, delta) {
+            const store = stores.find(s => s.id === storeId);
+            const item = store.items.find(i => i.id === itemId);
+
+            if (!cart[itemId]) {
+                cart[itemId] = { item, storeName: store.name, qty: 0 };
+            }
+            cart[itemId].qty += delta;
+
+            if (cart[itemId].qty <= 0) {
+                delete cart[itemId];
+            } else if (delta > 0) {
+                showToast(`تمت إضافة "${item.name}" إلى السلة`);
+            }
+
+            renderStoreItems(store);
+            updateCartUI();
+            if (!document.getElementById('cart-modal').classList.contains('hidden')) {
+                renderCartModalContent();
+            }
+        }
+
+        function updateCartUI() {
+            let totalQty = 0;
+            let subtotal = 0;
+            Object.values(cart).forEach(entry => {
+                totalQty += entry.qty;
+                subtotal += entry.item.price * entry.qty;
+            });
+
+            const badge = document.getElementById('header-cart-badge');
+            if (totalQty > 0) {
+                badge.textContent = totalQty;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const storeModalTotal = document.getElementById('store-modal-cart-total');
+            if (storeModalTotal) {
+                storeModalTotal.textContent = `${subtotal.toLocaleString()} ر.ي`;
+            }
+        }
+
+        // --- نافذة السلة ---
+        function openCartModal() {
+            renderCartModalContent();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function renderCartModalContent() {
+            const container = document.getElementById('cart-content');
+            const entries = Object.values(cart);
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-5xl mb-3">🛒</div>
+                        <h4 class="text-base font-extrabold text-maroon">سلتك فارغة حالياً</h4>
+                        <p class="text-xs text-maroon/65 mt-1">تصفح مطاعم ومتاجر مأرب وأضف طلباتك اللذيذة!</p>
+                        <button onclick="closeCartModal()" class="mt-4 bg-maroon text-white text-xs font-bold px-5 py-2.5 rounded-2xl">تصفح المتاجر</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let subtotal = 0;
+            const itemsHtml = entries.map(entry => {
+                const lineTotal = entry.item.price * entry.qty;
+                subtotal += lineTotal;
+                const storeObj = stores.find(s => s.name === entry.storeName);
+                return `
+                    <div class="bg-white rounded-2xl p-3 border border-sandDark flex items-center justify-between gap-2">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] text-gold font-bold truncate">${entry.storeName}</p>
+                            <h4 class="text-xs font-extrabold text-maroon truncate">${entry.item.name}</h4>
+                            <p class="text-xs font-bold text-damBlue mt-0.5">${lineTotal.toLocaleString()} ر.ي</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="changeQty('${storeObj.id}', '${entry.item.id}', -1)" class="w-7 h-7 rounded-lg bg-sand border border-sandDark font-bold text-maroon">-</button>
+                            <span class="w-5 text-center text-xs font-bold">${entry.qty}</span>
+                            <button onclick="changeQty('${storeObj.id}', '${entry.item.id}', 1)" class="w-7 h-7 rounded-lg bg-maroon text-white font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const grandTotal = subtotal + DELIVERY_FEE;
+
+            container.innerHTML = `
+                <div class="space-y-2.5">${itemsHtml}</div>
+
+                <!-- تفاصيل الفاتورة -->
+                <div class="bg-white rounded-2xl p-4 border border-sandDark space-y-2 text-xs">
+                    <div class="flex justify-between text-maroon/80">
+                        <span>المجموع الفرعي</span>
+                        <span class="font-bold">${subtotal.toLocaleString()} ر.ي</span>
+                    </div>
+                    <div class="flex justify-between text-maroon/80">
+                        <span>رسوم التوصيل الثابتة داخل مأرب</span>
+                        <span class="font-bold">${DELIVERY_FEE.toLocaleString()} ر.ي</span>
+                    </div>
+                    <div class="border-t border-sandDark pt-2 flex justify-between text-sm font-black text-maroon">
+                        <span>الإجمالي الكلي</span>
+                        <span class="text-damBlue">${grandTotal.toLocaleString()} ر.ي</span>
+                    </div>
+                </div>
+
+                <!-- بيانات التوصيل -->
+                <div class="bg-white rounded-2xl p-4 border border-sandDark space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-maroon mb-1">المنطقة / العنوان بالتفصيل</label>
+                        <input id="order-address" type="text" value="${currentLocation} - " placeholder="مثال: شارع الأربعين، بجانب جامع..." class="w-full bg-sand/60 border border-sandDark rounded-xl px-3 py-2 text-xs font-medium text-maroon outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-maroon mb-1">رقم الجوال للتواصل</label>
+                        <input id="order-phone" type="tel" placeholder="77xxxxxxx" class="w-full bg-sand/60 border border-sandDark rounded-xl px-3 py-2 text-xs font-medium text-maroon outline-none focus:border-gold text-left" dir="ltr">
+                    </div>
+                </div>
+
+                <button onclick="confirmOrder(${grandTotal})" class="w-full bg-gradient-to-l from-maroon to-maroonLight hover:opacity-95 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-sm transition active:scale-[0.98]">
+                    تأكيد الطلب الآن (${grandTotal.toLocaleString()} ر.ي)
+                </button>
+            `;
+        }
+
+        // --- تأكيد الطلب وتتبعه ---
+        function confirmOrder(grandTotal) {
+            const address = document.getElementById('order-address').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+
+            if (!phone || phone.length < 7) {
+                showToast('الرجاء إدخال رقم جوال صحيح للتواصل');
+                return;
+            }
+
+            activeOrder = {
+                id: Math.floor(1000 + Math.random() * 9000),
+                total: grandTotal,
+                address: address || currentLocation,
+                phone: phone,
+                driver: 'أبو علي المأربي - على دراجة نارية',
+                step: 0, // 0: تم الاستلام، 1: جاري التجهيز، 2: المندوب في الطريق، 3: تم التسليم
+                itemsCount: Object.values(cart).reduce((acc, e) => acc + e.qty, 0)
+            };
+
+            cart = {};
+            updateCartUI();
+            closeCartModal();
+            document.getElementById('nav-orders-dot').classList.remove('hidden');
+            switchTab('orders');
+            renderOrdersView();
+            showToast('تم استلام طلبك بنجاح! جاري التجهيز...');
+
+            // محاكاة تقدم حالة الطلب تفاعلياً
+            if (orderStepInterval) clearInterval(orderStepInterval);
+            orderStepInterval = setInterval(() => {
+                if (activeOrder && activeOrder.step < 3) {
+                    activeOrder.step++;
+                    renderOrdersView();
+                } else {
+                    clearInterval(orderStepInterval);
+                }
+            }, 6000);
+        }
+
+        function renderOrdersView() {
+            const container = document.getElementById('orders-container');
+            if (!activeOrder) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 border border-sandDark text-center shadow-sm">
+                        <div class="text-5xl mb-3">🛍️</div>
+                        <h3 class="text-base font-extrabold text-maroon">لا توجد طلبات حالية</h3>
+                        <p class="text-xs text-maroon/65 mt-1">اطلب الآن من مطاعم ومتاجر مأرب وسنوصله لك بأسرع وقت!</p>
+                        <button onclick="switchTab('home')" class="mt-4 bg-maroon text-white text-xs font-bold px-5 py-2.5 rounded-2xl">العودة للرئيسية</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const steps = [
+                { label: 'تم الاستلام', desc: 'تم تسجيل طلبك وإرساله للمتجر', icon: '✅' },
+                { label: 'جاري التجهيز', desc: 'يتم تحضير وتغليف طلبك بعناية', icon: '👨‍🍳' },
+                { label: 'المندوب في الطريق', desc: 'المندوب متجه إليك الآن في مأرب', icon: '🛵' },
+                { label: 'تم التسليم', desc: 'وصل طلبك بالهناء والعافية!', icon: '🎉' }
+            ];
+
+            container.innerHTML = `
+                <div class="bg-white rounded-3xl p-5 border-2 border-gold/40 shadow-md space-y-5">
+                    <div class="flex items-center justify-between border-b border-sandDark pb-3">
+                        <div>
+                            <span class="text-[11px] font-bold text-gold">طلب رقم #${activeOrder.id}</span>
+                            <h3 class="text-base font-extrabold text-maroon mt-0.5">جاري تجهيز وتوصيل طلبك</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-2xl bike-move">🛵</div>
+                    </div>
+
+                    <!-- خطوات التتبع -->
+                    <div class="space-y-4 relative pr-2">
+                        ${steps.map((st, idx) => {
+                            const done = idx <= activeOrder.step;
+                            const isCurrent = idx === activeOrder.step;
+                            return `
+                                <div class="flex items-start gap-3 ${done ? 'opacity-100' : 'opacity-40'} transition-opacity duration-500">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 ${isCurrent ? 'bg-gold text-white ring-4 ring-gold/25' : (done ? 'bg-maroon text-white' : 'bg-sandDark text-maroon')}">
+                                        ${st.icon}
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-extrabold text-maroon">${st.label}</h4>
+                                        <p class="text-[11px] text-maroon/70">${st.desc}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- بطاقة المندوب -->
+                    <div class="bg-sand rounded-2xl p-3.5 border border-sandDark flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-maroon text-sand flex items-center justify-center text-xl">👳🏽‍♂️</div>
+                            <div>
+                                <p class="text-[10px] font-bold text-damBlue">مندوب التوصيل</p>
+                                <h4 class="text-xs font-extrabold text-maroon">${activeOrder.driver}</h4>
+                            </div>
+                        </div>
+                        <button onclick="showToast('جاري الاتصال بالمندوب أبو علي المأربي...')" class="bg-damBlue text-white text-xs font-bold px-3 py-2 rounded-xl shadow">اتصال 📞</button>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs font-bold text-maroon/80 pt-1">
+                        <span>عدد الأصناف: ${activeOrder.itemsCount}</span>
+                        <span class="text-sm font-black text-damBlue">الإجمالي: ${activeOrder.total.toLocaleString()} ر.ي</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- التنقل بين الصفحات ---
+        function switchTab(tab) {
+            ['home', 'categories', 'orders', 'profile'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${t}`);
+                btn.classList.remove('text-maroon', 'bg-sand');
+                btn.classList.add('text-maroon/50');
+            });
+
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tab}`);
+            activeBtn.classList.add('text-maroon', 'bg-sand');
+            activeBtn.classList.remove('text-maroon/50');
+
+            if (tab === 'orders') {
+                document.getElementById('nav-orders-dot').classList.add('hidden');
+            }
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        // --- تغيير الموقع ---
+        function openLocationModal() {
+            document.getElementById('location-modal').classList.remove('hidden');
+        }
+        function closeLocationModal() {
+            document.getElementById('location-modal').classList.add('hidden');
+        }
+        function selectLocation(loc) {
+            currentLocation = loc;
+            document.getElementById('current-location').textContent = loc;
+            document.getElementById('profile-location-text').textContent = loc;
+            closeLocationModal();
+            showToast(`تم تحديث موقعك إلى: ${loc}`);
+        }
+
+        // --- إشعار Toast ---
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
